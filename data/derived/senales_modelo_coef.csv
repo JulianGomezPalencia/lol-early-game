@@ -1,0 +1,16 @@
+modelo,variable,coef_por_desviacion,razon_de_momios_por_desviacion,n
+conjunto_8,dif_takedowns15,0.7235,2.0616,176978
+conjunto_8,dif_oro_exp_linea,0.2838,1.3282,176978
+conjunto_8,dif_takedown_primera_torre,0.278,1.3205,176978
+conjunto_8,dif_jungla10,0.2508,1.2851,176978
+conjunto_8,dif_cs10,0.2318,1.2608,176978
+conjunto_8,primera_torre,0.1118,1.1183,176978
+conjunto_8,dif_oro_exp_temprano,-0.0762,0.9266,176978
+conjunto_8,primera_sangre,-0.0116,0.9885,176978
+sin_torre_sangre,dif_takedowns15,0.7931,2.2103,176978
+sin_torre_sangre,dif_oro_exp_linea,0.3781,1.4595,176978
+sin_torre_sangre,dif_cs10,0.3358,1.399,176978
+sin_torre_sangre,dif_jungla10,0.2694,1.3092,176978
+sin_torre_sangre,dif_oro_exp_temprano,-0.0579,0.9437,176978
+solo_cs_jungla,dif_cs10,0.5632,1.7562,176978
+solo_cs_jungla,dif_jungla10,0.3872,1.4728,176978

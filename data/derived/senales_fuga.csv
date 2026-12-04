@@ -1,0 +1,69 @@
+tipo,senal,banda,n,auc,magnitud_media_abs,pares_empatados,proporcion_en_cero
+temprana,cs10,1_900-1499 s,33647,0.8365,28.412,0.0061,0.0116
+temprana,cs10,2_1500-2099 s,101435,0.6383,23.228,0.0094,0.0139
+temprana,cs10,3_2100+ s,43674,0.5204,22.581,0.01,0.0148
+temprana,cs10,total,178756,0.6514,24.045,0.009,0.0137
+temprana,jungla10,1_900-1499 s,33647,0.7267,11.772,0.0307,0.0229
+temprana,jungla10,2_1500-2099 s,101435,0.6097,10.929,0.0363,0.0257
+temprana,jungla10,3_2100+ s,43674,0.5213,10.857,0.0373,0.0283
+temprana,jungla10,total,178756,0.611,11.07,0.0357,0.0258
+temprana,oro_exp_linea,1_900-1499 s,33470,0.9438,1.373,0.0699,0.2043
+temprana,oro_exp_linea,2_1500-2099 s,101119,0.7194,0.83,0.2323,0.374
+temprana,oro_exp_linea,3_2100+ s,43512,0.5392,0.72,0.2857,0.4209
+temprana,oro_exp_linea,total,178101,0.7314,0.906,0.2151,0.3536
+temprana,oro_exp_temprano,1_900-1499 s,33501,0.8106,0.836,0.2088,0.3869
+temprana,oro_exp_temprano,2_1500-2099 s,101200,0.6227,0.658,0.3047,0.4645
+temprana,oro_exp_temprano,3_2100+ s,43547,0.5211,0.624,0.3247,0.4807
+temprana,oro_exp_temprano,total,178248,0.6366,0.683,0.2944,0.4539
+temprana,primera_sangre,1_900-1499 s,33528,0.6502,1.0,0.455,0.0
+temprana,primera_sangre,2_1500-2099 s,101009,0.5541,1.0,0.4942,0.0
+temprana,primera_sangre,3_2100+ s,43485,0.5126,1.0,0.4998,0.0
+temprana,primera_sangre,total,178022,0.5621,1.0,0.4924,0.0
+temprana,primera_torre,1_900-1499 s,33423,0.8912,1.0,0.194,0.0
+temprana,primera_torre,2_1500-2099 s,101435,0.6784,1.0,0.4364,0.0
+temprana,primera_torre,3_2100+ s,43674,0.5264,1.0,0.4987,0.0
+temprana,primera_torre,total,178532,0.681,1.0,0.4345,0.0
+temprana,takedown_primera_torre,1_900-1499 s,33647,0.9233,1.236,0.0968,0.0713
+temprana,takedown_primera_torre,2_1500-2099 s,101435,0.7098,1.105,0.2322,0.1205
+temprana,takedown_primera_torre,3_2100+ s,43674,0.5325,1.061,0.2723,0.1337
+temprana,takedown_primera_torre,total,178756,0.7118,1.119,0.23,0.1145
+temprana,takedowns15,1_900-1499 s,33647,0.9592,16.319,0.0049,0.0141
+temprana,takedowns15,2_1500-2099 s,101435,0.7419,10.643,0.0187,0.0292
+temprana,takedowns15,3_2100+ s,43674,0.5538,9.305,0.024,0.034
+temprana,takedowns15,total,178756,0.7532,11.384,0.0174,0.0276
+fuga,max_ventaja_cs,1_900-1499 s,33534,0.9597,88.772,0.0002,0.0013
+fuga,max_ventaja_cs,2_1500-2099 s,101289,0.8093,75.918,0.0003,0.0012
+fuga,max_ventaja_cs,3_2100+ s,43593,0.6012,77.34,0.0003,0.0009
+fuga,max_ventaja_cs,total,178416,0.7914,78.681,0.0003,0.0011
+fuga,max_ventaja_nivel,1_900-1499 s,33534,0.9956,4.955,0.0033,0.026
+fuga,max_ventaja_nivel,2_1500-2099 s,101289,0.9562,3.862,0.0211,0.0597
+fuga,max_ventaja_nivel,3_2100+ s,43593,0.7155,2.395,0.0853,0.1272
+fuga,max_ventaja_nivel,total,178416,0.9255,3.709,0.0306,0.0699
+fuga,oro_por_min,1_900-1499 s,33647,1.0,490.7,0.0,0.0
+fuga,oro_por_min,2_1500-2099 s,101435,0.9994,310.797,0.0,0.0
+fuga,oro_por_min,3_2100+ s,43674,0.9758,153.151,0.0,0.0
+fuga,oro_por_min,total,178756,0.9971,306.144,0.0,0.0
+fuga,placas_torre,1_900-1499 s,33647,0.9985,37.285,0.0002,0.0037
+fuga,placas_torre,2_1500-2099 s,101435,0.9878,36.183,0.0009,0.0041
+fuga,placas_torre,3_2100+ s,43674,0.8467,21.577,0.0077,0.0143
+fuga,placas_torre,total,178756,0.9688,32.822,0.002,0.0065
+fuga,scuttle,1_900-1499 s,33647,0.8346,2.427,0.0682,0.115
+fuga,scuttle,2_1500-2099 s,101435,0.7785,2.877,0.0643,0.1027
+fuga,scuttle,3_2100+ s,43674,0.6354,3.136,0.0686,0.0977
+fuga,scuttle,total,178756,0.7508,2.855,0.0671,0.1038
+fuga,solo_kills,1_900-1499 s,33647,0.933,5.112,0.0224,0.0565
+fuga,solo_kills,2_1500-2099 s,101435,0.7903,4.726,0.0405,0.0704
+fuga,solo_kills,3_2100+ s,43674,0.6061,4.904,0.0456,0.0685
+fuga,solo_kills,total,178756,0.7736,4.842,0.0398,0.0673
+fuga,torres_takedown,1_900-1499 s,33647,0.998,11.632,0.0013,0.0176
+fuga,torres_takedown,2_1500-2099 s,101435,0.9984,13.325,0.0005,0.0056
+fuga,torres_takedown,3_2100+ s,43674,0.9694,8.755,0.0072,0.0245
+fuga,torres_takedown,total,178756,0.9936,11.89,0.0018,0.0125
+sin_informacion,aces15,1_900-1499 s,33647,0.5176,0.095,0.9627,0.9812
+sin_informacion,aces15,2_1500-2099 s,101435,0.5046,0.05,0.98,0.9899
+sin_informacion,aces15,3_2100+ s,43674,0.501,0.037,0.9853,0.9926
+sin_informacion,aces15,total,178756,0.5062,0.056,0.978,0.9889
+sin_informacion,quick_first_turret,1_900-1499 s,33647,0.5314,0.049,0.9293,0.9639
+sin_informacion,quick_first_turret,2_1500-2099 s,101435,0.5063,0.023,0.9677,0.9837
+sin_informacion,quick_first_turret,3_2100+ s,43674,0.5006,0.02,0.9715,0.9856
+sin_informacion,quick_first_turret,total,178756,0.5097,0.027,0.9613,0.9804

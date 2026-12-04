@@ -1,0 +1,12 @@
+senal,tipo,n_propia,auc_propia,pares_empatados_propia,n_comun,auc_comun,pares_empatados_comun,valores_distintos
+modelo_conjunto_8,"conjunta (fuera de muestra, 5 particiones)",176978,0.7938,0.0,176978,0.7938,0.0,176526
+modelo_sin_torre_sangre,"conjunta (fuera de muestra, 5 particiones)",176978,0.784,0.0,176978,0.784,0.0,174012
+modelo_solo_cs_jungla,"conjunta (fuera de muestra, 5 particiones)",176978,0.6812,0.0001,176978,0.6812,0.0001,37327
+takedowns15,temprana univariada,178756,0.7532,0.0174,176978,0.7527,0.0175,122
+oro_exp_linea,temprana univariada,178101,0.7314,0.2151,176978,0.7311,0.2152,11
+takedown_primera_torre,temprana univariada,178756,0.7118,0.23,176978,0.7119,0.2303,11
+primera_torre,temprana univariada,178532,0.681,0.4345,176978,0.681,0.4345,2
+cs10,temprana univariada,178756,0.6514,0.009,176978,0.6512,0.0091,247
+oro_exp_temprano,temprana univariada,178248,0.6366,0.2944,176978,0.6366,0.2943,11
+jungla10,temprana univariada,178756,0.611,0.0357,176978,0.6103,0.0358,130
+primera_sangre,temprana univariada,178022,0.5621,0.4924,176978,0.562,0.4924,2

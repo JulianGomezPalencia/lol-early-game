@@ -1,0 +1,15 @@
+origen,senal,n,auc
+muestra_aleatoria,oro_min15,8848,0.8045
+muestra_aleatoria,modelo_conjunto_8,8848,0.7955
+muestra_aleatoria,modelo_sin_torre_sangre,8848,0.7856
+muestra_aleatoria,takedowns15,8848,0.7585
+muestra_aleatoria,oro_min10,8848,0.738
+muestra_aleatoria,oro_exp_linea,8848,0.7295
+muestra_aleatoria,cs10,8848,0.6452
+muestra_original,oro_min15,2755,0.8024
+muestra_original,modelo_conjunto_8,2755,0.7912
+muestra_original,modelo_sin_torre_sangre,2755,0.7818
+muestra_original,takedowns15,2755,0.7539
+muestra_original,oro_exp_linea,2755,0.7348
+muestra_original,oro_min10,2755,0.7263
+muestra_original,cs10,2755,0.6331

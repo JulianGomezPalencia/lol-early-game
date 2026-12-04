@@ -1,0 +1,18 @@
+tipo,senal,clave_riot,n_partidas,con_dato,sin_clave,otro_motivo,nota
+temprana,takedowns15,takedownsFirstXMinutes,181722,178756,0,2966,otro_motivo = duración < 900 s
+temprana,cs10,laneMinionsFirst10Minutes,181722,180201,0,1521,otro_motivo = duración < 600 s
+temprana,jungla10,jungleCsBefore10Minutes,181722,180201,0,1521,otro_motivo = duración < 600 s
+temprana,oro_exp_linea,laningPhaseGoldExpAdvantage,181722,178101,3298,323,otro_motivo = duración < 900 s; momento exacto no verificado contra timelines
+temprana,oro_exp_temprano,earlyLaningPhaseGoldExpAdvantage,181722,179652,1800,270,otro_motivo = duración < 600 s
+temprana,takedown_primera_torre,takedownOnFirstTurret,181722,181722,0,0,sin ventana de duración
+temprana,primera_torre,firstTurretKilled,181722,179384,0,2338,otro_motivo = ningún equipo tumbó torre o los dos
+temprana,primera_sangre,firstBloodKill (campo del participante),181722,180971,0,751,otro_motivo = nadie hizo primera sangre o los dos
+control,placas_torre,turretPlatesTaken,181722,181722,0,0,sin_clave = algún jugador sin la clave
+control,oro_por_min,goldPerMinute,181722,181722,0,0,sin_clave = algún jugador sin la clave
+control,torres_takedown,turretTakedowns,181722,181722,0,0,sin_clave = algún jugador sin la clave
+control,solo_kills,soloKills,181722,181722,0,0,sin_clave = algún jugador sin la clave
+control,scuttle,scuttleCrabKills,181722,181722,0,0,sin_clave = algún jugador sin la clave
+control,max_ventaja_cs,maxCsAdvantageOnLaneOpponent,181722,180093,1629,0,sin_clave = algún jugador sin la clave
+control,max_ventaja_nivel,maxLevelLeadLaneOpponent,181722,180093,1629,0,sin_clave = algún jugador sin la clave
+control,quick_first_turret,quickFirstTurret,181722,181722,0,0,sin_clave = algún jugador sin la clave
+control,aces15,acesBefore15Minutes,181722,181722,0,0,sin_clave = algún jugador sin la clave

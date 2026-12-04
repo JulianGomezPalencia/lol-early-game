@@ -1,0 +1,6 @@
+# Probado con Python 3.14.3 (macOS), venv limpio, solo ruedas (wheels)
+duckdb==2.0.1
+pandas==3.1.2
+openpyxl==3.1.5
+jupyterlab==4.6.6
+matplotlib==3.11.2

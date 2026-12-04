@@ -1,0 +1,9 @@
+data/private/
+*.duckdb
+*.duckdb.wal
+*.sqlite
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+.env

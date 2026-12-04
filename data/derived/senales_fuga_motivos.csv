@@ -1,0 +1,10 @@
+senal,clave_riot,tipo,motivo
+placas_torre,turretPlatesTaken,fuga,No es temprana: hay eventos TURRET_PLATE_DESTROYED hasta el minuto 49 y el campo suma más que los eventos de placas (79 contra 56 por partida): cuenta estructuras de toda la partida.
+oro_por_min,goldPerMinute,fuga,Promedio de oro de toda la partida: contiene el resultado (el equipo que gana acumula más oro hasta el final).
+torres_takedown,turretTakedowns,fuga,Torres derribadas en toda la partida: el equipo que gana destruye más.
+solo_kills,soloKills,fuga,"Total de toda la partida, no del inicio."
+scuttle,scuttleCrabKills,fuga,Total de toda la partida.
+max_ventaja_cs,maxCsAdvantageOnLaneOpponent,fuga,"Máximo de toda la partida; por nombre y AUC, no verificado contra timelines."
+max_ventaja_nivel,maxLevelLeadLaneOpponent,fuga,"Máximo de toda la partida; por nombre y AUC, no verificado contra timelines."
+quick_first_turret,quickFirstTurret,sin_informacion,"Temprana pero casi siempre 0 (~0,2 % de los jugadores): AUC cercano a 0,5."
+aces15,acesBefore15Minutes,sin_informacion,Temprana pero casi siempre 0: no sirve como señal.
