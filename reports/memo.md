@@ -12,7 +12,7 @@ We asked four questions:
 - how often an early gold lead holds;
 - how often the team behind comes back;
 - what taking the first objective goes with;
-- whether the early signals in every match summary can replace the timeline.
+- how well retrospective match-summary signals distinguish winners.
 
 ## Findings
 
@@ -30,9 +30,9 @@ We asked four questions:
    - with a deficit of 5,000–7,500 it wins 8.3 % (n = 1,684);
    - from a deficit of 10,000 or more, no team won (0 of 113; the interval reaches 3.3 %).
 
-3. **The match summary is almost as good as the timeline.** Eight early signals in every match summary predict the winner with AUC 0.794 (interval 0.791–0.796) on 176,978 matches (`sql/07_senales.sql`).
+3. **The summary score distinguishes winners retrospectively.** Eight match-summary signals achieve an AUC of 0.794 (interval 0.791–0.796) on 176,978 complete cases (`sql/07_senales.sql`).
    - The signals are takedowns to minute 15, lane minions and jungle at 10, laning-phase and early gold+XP advantage, takedowns at the first tower, first tower and first blood.
-   - On the same timeline matches, minute-15 gold beats them by about one point (0.805 vs 0.796).
+   - On the same 8,848 timeline matches, the AUC is 0.805 for minute-15 gold and 0.796 for the retrospective score. First tower can occur after minute 15, and the cutoff for laning-phase gold and XP advantage is unverified.
    - The strongest single signal is the takedown difference to minute 15 (0.753).
 
 4. **Objectives taken first go with winning, and the signals stack** (`sql/05_objetivos.sql`).
@@ -44,7 +44,7 @@ This is association, not cause: the team that is ahead is usually also the bette
 
 ## Recommended action
 
-In a live win-probability display, show the early lead at minute 10–15 as a band, not as a single percentage. Use three bands, each with its historical rate and interval from this table: under 1k "even", 1k–3k "edge", 3k+ "strong". Do not label a lead under 1k as an advantage. Where there is no live timeline, the eight summary signals give almost the same read.
+In a live win-probability display, show the early lead at minute 10–15 as a band, not as a single percentage. Use three bands, each with its historical rate and interval from this table: under 1k "even", 1k–3k "edge", 3k+ "strong". Do not label a lead under 1k as an advantage. For a live minute-15 read, use timestamped timeline gold. Use the eight summary signals for retrospective analysis.
 
 ## KPI to watch
 
@@ -66,7 +66,7 @@ In a live win-probability display, show the early lead at minute 10–15 as a ba
 Con 11.911 partidas LAN con línea de tiempo y 181.722 con resumen:
 - Una ventaja de oro menor de 1.000 al minuto 15 gana solo el 53,5 % de las veces; una de 3.000 o más gana el 86,6 %.
 - Desde una desventaja de 10.000 al minuto 15 no hubo remontadas (0 de 113).
-- Ocho señales tempranas del resumen de cada partida predicen al ganador con un AUC de 0,794, casi como el oro al minuto 15 de la línea de tiempo (0,805).
+- Ocho señales retrospectivas del resumen alcanzan un AUC de 0,794 en 176.978 casos completos. Algunas pueden reflejar eventos posteriores al minuto 15 o tienen una ventana incierta. Para una lectura en vivo al minuto 15, usa el oro con marca de tiempo de la línea de tiempo.
 - Tomar primero torre, heraldo, dragón y primera sangre se asocia con ganar, y las señales se acumulan: 17,9 % con ninguna y 80,5 % con las cuatro.
 
 Es asociación, no causa.
