@@ -1,12 +1,12 @@
 # LoL early game: how much does an early lead matter?
 
-> **Headline.** In LAN Solo/Duo, a gold lead under 1,000 at minute 15 wins 53.5 % of the time, close to a coin flip. A lead of 3,000 or more wins 86.6 %. Eight retrospective summary signals achieve an AUC of 0.794 on 176,978 complete cases. Timing is unverified for some fields, so this is a separate retrospective comparison. First tower, herald, dragon and first kill go with winning, and they stack. All of this is association, not cause.
+> **Headline.** In LAN Solo/Duo, a gold lead under 1,000 at minute 15 wins 53.5 % of the time. A lead of 3,000 or more wins 86.6 %. Eight retrospective summary signals achieve an AUC of 0.794 on 176,978 complete cases. Timing is unverified for some fields, so this is a separate retrospective comparison. First tower, herald, dragon and first kill go with winning, and they stack. All of this is association, not cause.
 
 > Data note: the numbers in `data/sample/` are **synthetic**. They exist only so anyone can run the SQL. Every finding below comes from the private data and is published only as aggregates in `data/derived/`.
 
 ## 1. Title and audience
 
-**Audience:** an esports team analyst, or a broadcast product team that shows a live win probability. **Decision:** which early signals to watch, and how far to trust a lead at minute 10 or 15. **Metric that would change:** the conversion rate of a 3,000+ gold lead at minute 15 (section 8).
+**Audience:** an esports team analyst, or a broadcast product team that shows a live win probability. **Decision:** which early signals to watch, and how far to trust a lead at minute 10 or 15. **Product metric:** the share of viewers who correctly interpret the displayed historical frequency (section 8).
 
 Questions:
 
@@ -18,7 +18,15 @@ Questions:
 
 ## 2. Executive summary
 
-**Answer:** an early gold lead is informative, but it is not decisive until it is large. Do not read a lead under 1,000 gold as an advantage. Treat 3,000+ at minute 15 as close to settled (87 %). Show leads as bands with their historical rate, not as a single percentage. Use timestamped timeline gold for a live minute-15 read.
+At minute 15, use timestamped timeline gold and show the historical band with its sample size and interval. Of 11,911 timeline matches, 11,721 had a usable minute-15 frame and 11,720 had a leader.
+
+| Leader’s gold advantage | Wins / matches | Historical win rate | 95% Wilson interval |
+|---|---:|---:|---:|
+| 1–999 | 1,357 / 2,536 | 53.5% | 51.6–55.4% |
+| 1,000–2,999 | 2,766 / 4,177 | 66.2% | 64.8–67.6% |
+| 3,000+ | 4,336 / 5,007 | 86.6% | 85.6–87.5% |
+
+A 1–499 lead converted 51.1% of the time (Wilson includes 50%); 500–999 converted 55.9% (53.1–58.6%). At 3,000+, 671 of 5,007 trailing teams came back (13.4%). These are pooled historical frequencies. Repeated players can make simple Wilson intervals too narrow.
 
 Four measured findings (95 % intervals):
 
@@ -27,9 +35,9 @@ Four measured findings (95 % intervals):
    | Lead at minute 15 | Win rate | n |
    |---|---|---|
    | < 1,000 | 53.5 % (CI 51.6–55.4) | 2,536 |
-   | 1,000–2,000 | 62.1 % | 2,243 |
-   | 2,000–3,000 | 71.0 % | 1,934 |
-   | 3,000–5,000 | 81.1 % | 2,707 |
+   | 1,000–1,999 | 62.1 % | 2,243 |
+   | 2,000–2,999 | 71.0 % | 1,934 |
+   | 3,000–4,999 | 81.1 % | 2,707 |
    | 5,000+ | 93.0 % | 2,300 |
 
    At minute 10 the same bands win 55.4 %, 66.0 %, 77.2 %, 85.1 % and 95.8 % (the 5k+ band has n = 189).
@@ -37,8 +45,8 @@ Four measured findings (95 % intervals):
 2. **Comebacks.** At minute 15 the team behind wins 27.8 % (n = 11,720). Behind by 3,000+, it wins 13.4 % (671 of 5,007). From 10,000+ behind at minute 15: 0 of 113 (CI 0–3.3 %). At minute 20 from 10,000+ behind: 8 of 625 (1.3 %).
 
 3. **Retrospective summary signals (176,978 complete cases).** The strongest single signal is the blue-minus-red takedown difference up to minute 15 (AUC 0.753). Next are the laning-phase gold and XP advantage (0.731) and the takedowns at the first tower (0.712).
-   - All eight in a cross-validated logistic model reach **AUC 0.794** (CI 0.791–0.796, day blocks). On 8,848 comparable matches in the random subset, timeline gold reaches 0.8045 and the summary score reaches 0.7955. This is a score comparison on common cases.
-   - The result is stable across patches (0.788–0.797) and months (0.784–0.808).
+   - All eight in a cross-validated logistic model reach **AUC 0.794** (CI 0.791–0.796, day blocks). On the same 8,848 random-sample matches, minute-15 gold reaches AUC 0.8045 and the retrospective score reaches 0.7955. On the same 2,755 original-sample matches, the values are 0.8024 and 0.7912. AUC measures ranking. Feature timing, historical band frequencies and probability calibration require separate checks.
+   - Observed AUC ranges are 0.788–0.797 across patches and 0.784–0.808 across months in the analyzed data.
 
 4. **First objectives (all matches).**
    - Win rate of the team that takes it first: first tower 68.3 %, Rift Herald 65.5 %, dragon 61.6 %, first kill 56.3 %.
@@ -46,10 +54,10 @@ Four measured findings (95 % intervals):
    - The side baseline is 49.2 % for blue.
 
 Also measured:
-- Adding XP, minions and kills to gold changes the cross-validated AUC by at most 0.004 at every minute from 5 to 25. Gold alone gives 0.738 at minute 10 and 0.805 at minute 15.
-- The minute-15 model probabilities are roughly calibrated: 9 of 10 bins fall inside the interval and ECE is 0.070. This uses the 412 test matches of the author's earlier minute-15 model.
+- Adding XP, minions and kills changes out-of-fold AUC by at most 0.0047 (minute 5). At minute 15, on the same 11,721 matches, AUC moves from 0.8048 to 0.8062, log loss from 0.5344 to 0.5327 and accuracy from 72.18% to 72.15%.
+- The earlier minute-15 model had 412 test matches and a binned calibration error of 0.0696. Nine of ten wide bin intervals contain the mean prediction. In the 50–60% bin, the mean prediction was 55.2% and 76.3% won (n = 38). Calibration of the current model and performance on future patches remain unmeasured.
 
-**Recommendation:** present early leads as bands with their historical rate and interval: under 1k "even", 1k–3k "edge", 3k+ "strong". Details: `reports/memo.md`.
+See the [broadcast memo](../reports/memo.md) for suggested wording.
 
 ## 3. View
 
@@ -65,7 +73,7 @@ More charts: `img/g3_remontadas_por_minuto.png` and `img/g5_calibracion_min15.pn
 
 **Cut-off:** timeline matches run from 2024-12-24 to 2026-11-18; all matches run to 2026-11-18.
 
-**Dashboard:** [LAN Solo/Duo early game on Tableau Public](https://public.tableau.com/views/LANSolo-DuoEarlyGameHowFartoTrustaGoldLead/LANSoloDuoearlygamehowfartotrustagoldlead). It has five views: the gold-lead and comeback heatmaps, first objectives, stacked firsts and early-signal AUC. Its data is `tableau/lol_early_game.xlsx`, built by `src/exportar_tableau.py` from `data/derived/` only. Every cell has n ≥ 10 and no match id.
+**Dashboard:** [LAN Solo/Duo early game on Tableau Public](https://public.tableau.com/views/LANSolo-DuoEarlyGameHowFartoTrustaGoldLead/LANSoloDuoearlygamehowfartotrustagoldlead). It has five views: the gold-lead and comeback heatmaps, first objectives, stacked firsts and early-signal AUC. Its data is `tableau/lol_early_game.xlsx`, built by `src/exportar_tableau.py` from `data/derived/` only. Every cell has n ≥ 10 and no match id. The Tableau view uses fine-grained bands. At minute 15, the leader and comeback views describe complementary outcomes for the same band. The console pools counts into three broadcast bands and recomputes Wilson intervals.
 
 ## 4. Data
 
@@ -105,6 +113,7 @@ Raw JSON → **extraction** → **DuckDB** → **SQL** → **aggregates** → **
 - `src/analisis.py` runs the SQL and exports the aggregates.
   - It fits the gold logistic regression: IRLS with 5-fold cross-validation by `id_partida % 5`.
   - It controls the result against the author's earlier aggregate tables from the first collection.
+- The interval CSVs identify each population and distinguish `nivel` from `diferencia`. A row for `timelines_aleatoria_menos_original` is a difference in AUC points, with the combined sample size. Use `estadistico` and the applicable `tramo` and `esquema` columns with `poblacion` as the row key.
 - `src/intervalos.py` recomputes the main intervals with a block bootstrap (B = 2,000, seed 42).
   - The blocks are by day, by week and by anchor player.
   - Matches share players and days, so treating them as independent understates the uncertainty.
@@ -153,12 +162,12 @@ Raw JSON → **extraction** → **DuckDB** → **SQL** → **aggregates** → **
 | Biggest overturned deficit: 6,359 gold at minute 10, 9,816 at 15, 15,258 at 20. These are extreme values, not rates. | `remontadas_maxima_desventaja.csv` |
 | Single early signals, AUC: takedowns to minute 15 0.753, laning gold and XP advantage 0.731, takedowns at first tower 0.712, first tower 0.681, lane minions at 10 0.651, early gold and XP 0.637, jungle at 10 0.610, first blood 0.562 | `sql/07_senales.sql`, `senales_auc.csv`, `img/g6_senales_tempranas.png` |
 | All eight together: AUC 0.794 (CI 0.791–0.796); without tower and first blood 0.784; minions and jungle alone 0.681 | `senales_auc.csv`, `intervalos_auc.csv` |
-| Same matches, signals vs timeline gold at minute 15: 0.791 vs 0.802 (original sample), 0.796 vs 0.805 (random sample) | `senales_vs_oro_timelines.csv` |
+| Same matches, signals vs timeline gold at minute 15: 0.7912 vs 0.8024 (original, n = 2,755), 0.7955 vs 0.8045 (random, n = 8,848) | `senales_vs_oro_timelines.csv` |
 | Blue with a lead of 20+ takedowns at minute 15 wins 86.8 % (CI 86.2–87.3); with −3 to 3, 49.1 % | `senales_tramos.csv` |
 | First tower 68.3 %, herald 65.5 %, dragon 61.6 %, first kill 56.3 %, Voidgrubs 55.0 %; Baron 79.8 %, inhibitor 89.2 %, Atakhan 79.1 % (n = 535) | `sql/05_objetivos.sql`, `objetivos_primero.csv`, `img/g4_objetivos_primero.png` |
 | Herald: red 67.8 % vs blue 63.6 % when each takes it first; dragon 61.1 % vs 62.2 % | `objetivos_primero.csv` |
 | Blue wins 17.9 %, 31.2 %, 49.5 %, 67.5 % and 80.5 % with 0, 1, 2, 3 and 4 early firsts, on the 163,835 matches where all four objectives occurred. On all 181,722 the rates would be 17.8, 32.3, 51.2, 68.9 and 80.5 %. | `objetivos_acumulados.csv` |
-| Gold-only AUC is 0.738 / 0.805 / 0.844 / 0.869 at minutes 10 / 15 / 20 / 25. Adding XP, minions and kills adds at most 0.004. | `modelo_logit.csv` |
+| Gold-only AUC is 0.738 / 0.805 / 0.844 / 0.869 at minutes 10 / 15 / 20 / 25. Adding XP, minions and kills adds at most 0.0047 (minute 5). | `modelo_logit.csv` |
 | Minute-15 calibration: 9 of 10 bins inside the interval; the 50–60 % bin observed 76.3 % (n = 38); ECE 0.070 | `sql/06_calibracion.sql`, `img/g5_calibracion_min15.png` |
 
 **Interpretation** (not measured):
@@ -169,12 +178,11 @@ Raw JSON → **extraction** → **DuckDB** → **SQL** → **aggregates** → **
 
 ## 8. Actions and follow-up
 
-- **Recommended action:** show early leads as bands with historical rate and interval, and do not label a lead under 1,000 gold as an advantage. For live use, feature availability must be established at the cutoff. Use the eight summary signals for retrospective comparisons.
-- **KPI:** conversion of a 3,000+ gold lead at minute 15, that is, matches won divided by matches still running at minute 15 with that lead.
-  - Today: 86.6 % (4,336 of 5,007; Wilson 85.6–87.5).
-  - The random sample alone gives 86.5 % with a block-bootstrap interval of 85.0–87.8; the original sample gave 87.0 %.
-  - Recompute it monthly on new timeline matches.
-- **Next data or experiment:** finish the random timeline download (9,093 of 20,000), and test the band display on live matches.
+**Product KPI.** Measure the share of viewers who correctly interpret a displayed band as a historical win frequency in a randomized comprehension test of two display versions. Include a question about whether a strong lead can still be lost.
+
+**Reference monitoring.** Track conversion of 3,000+ gold leads at minute 15 in new timeline cohorts. The pooled baseline is 86.6% (4,336 of 5,007); the random sample alone is 86.5% (block interval 85.0–87.8%). Review monthly when sample size is adequate. Check repeated departures alongside patch and population changes before revising the reference.
+
+Compare the gold-only baseline with added features on held-out later patches when match-level data are available. Report out-of-fold calibration for the current model separately from the historical calibration table.
 
 ## 9. Limits
 

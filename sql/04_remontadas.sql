@@ -3,7 +3,7 @@
 -- Denominador: partidas de esa población (todas las desventajas) y, aparte, las que tienen desventaja >= 3.000 de oro.
 -- Entrada(s) y grano: lider_oro (partida x minuto, vista creada en 03_oro.sql).
 -- Grano de salida: una fila por minuto. Columnas con base < 10 quedan en NULL.
--- Control / conciliación esperada: remontadas = n - victorias_lider de 03_oro (oro_ventaja_victoria), por ejemplo minuto 15, 0-1.000: 578 - 300 = 278.
+-- Control / conciliación esperada: remontadas = n - victorias_lider de 03_oro (oro_lider_por_minuto); en el agregado del minuto 15, 11.720 - 8.459 = 3.261.
 -- salida: remontadas_por_minuto.csv
 SELECT minuto,
        COUNT(*) AS n,

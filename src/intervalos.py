@@ -221,13 +221,13 @@ def comp_auc(poblacion, nombre, score, y, rows):
             return np.array([np.nan])
         return np.array([(pos * (np.cumsum(neg) - neg + 0.5 * neg)).sum() / (P * N)])
 
-    return {"poblacion": poblacion, "estadistico": nombre, "tipo": "auc", "rows": rows, "fn": fn, "etiquetas": [""],
+    return {"poblacion": poblacion, "estadistico": nombre, "tipo": "auc", "tipo_estimacion": "nivel", "rows": rows, "fn": fn, "etiquetas": [""],
             "n": np.array([len(rows)]), "exitos": np.array([np.nan])}
 
 
 def comp_dif(poblacion, nombre, a, b):
     rows = np.union1d(a["rows"], b["rows"])
-    return {"poblacion": poblacion, "estadistico": nombre, "tipo": "auc", "rows": rows,
+    return {"poblacion": poblacion, "estadistico": nombre, "tipo": "auc", "tipo_estimacion": "diferencia", "rows": rows,
             "fn": lambda w: a["fn"](w) - b["fn"](w), "etiquetas": [""],
             "n": np.array([len(rows)]), "exitos": np.array([np.nan])}
 
@@ -242,7 +242,7 @@ def comp_tasa(poblacion, nombre, gana, rows, mascaras, etiquetas):
         den = ww @ M
         return np.where(den > 0, (ww @ MG) / np.where(den > 0, den, 1.0), np.nan)
 
-    return {"poblacion": poblacion, "estadistico": nombre, "tipo": "tasa", "rows": rows, "fn": fn,
+    return {"poblacion": poblacion, "estadistico": nombre, "tipo": "tasa", "tipo_estimacion": "nivel", "rows": rows, "fn": fn,
             "etiquetas": etiquetas, "n": M.sum(0).astype(int), "exitos": MG.sum(0).astype(int)}
 
 
@@ -426,7 +426,6 @@ def main():
             for t, et in enumerate(c["etiquetas"]):
                 if c["n"][t] < N_MIN:
                     continue
-                base = None
                 anchos, fila_e = {}, {}
                 for e in ESQUEMAS:
                     r = R[(pob, e)][j]
@@ -438,7 +437,8 @@ def main():
                     nb, lo, hi, sd = fila_e[e]
                     ancho = anchos[e]
                     razon = ancho / anchos["iid"] if anchos["iid"] > 0 else np.nan
-                    comun = {"poblacion": pob, "estadistico": c["estadistico"], "n": int(c["n"][t]),
+                    comun = {"poblacion": c["poblacion"], "tipo_estimacion": c["tipo_estimacion"],
+                             "estadistico": c["estadistico"], "n": int(c["n"][t]),
                              "estimador": round(float(punto[t]), 4), "esquema": e, "n_bloques": nb,
                              "ic_bajo": round(float(lo), 4), "ic_alto": round(float(hi), 4), "ancho": round(float(ancho), 4),
                              "razon_ancho_vs_iid": round(float(razon), 3),
@@ -451,7 +451,8 @@ def main():
                 # resumen: el intervalo mas ancho entre iid y los esquemas de bloque con >= 30 bloques
                 candidatos = ["iid"] + [e for e in ESQUEMAS[1:] if fila_e[e][0] >= MIN_BLOQUES]
                 mayor = max(candidatos, key=lambda e: anchos[e])
-                resumen_f = {"poblacion": pob, "estadistico": c["estadistico"], "tramo": et, "n": int(c["n"][t]),
+                resumen_f = {"poblacion": c["poblacion"], "tipo_estimacion": c["tipo_estimacion"],
+                             "estadistico": c["estadistico"], "tramo": et, "n": int(c["n"][t]),
                              "estimador": round(float(punto[t]), 4), "ancho_iid": round(float(anchos["iid"]), 4)}
                 for e in ESQUEMAS[1:]:
                     resumen_f[f"razon_{e}"] = round(float(anchos[e] / anchos["iid"]), 3) if anchos["iid"] > 0 else np.nan

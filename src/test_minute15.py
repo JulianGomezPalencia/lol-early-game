@@ -32,6 +32,64 @@ class Minute15Test(unittest.TestCase):
             self.assertAlmostEqual(high, center + margin, places=4)
             self.assertEqual(lookup(-delta), (start, stop, n, n-wins, 1-high, 1-low))
 
+    def test_broadcast_counts_and_boundaries(self):
+        totals = []
+        for start, stop, n, wins in ((1, 1000, 2536, 1357), (1000, 3000, 4177, 2766),
+                                     (3000, None, 5007, 4336)):
+            row = lookup(start, broadcast=True)
+            self.assertEqual(row[1:4], (stop, n, wins))
+            self.assertEqual(lookup(stop - 1 if stop else 10000, broadcast=True), row)
+            low, high = row[-2:]
+            self.assertLess(low, wins / n)
+            self.assertGreater(high, wins / n)
+            self.assertEqual(lookup(-start, broadcast=True),
+                             (row[0], stop, n, n - wins, 1 - high, 1 - low))
+            totals.append(n)
+        self.assertEqual(sum(totals), 11720)
+        script = DATA.parent.parent / 'src/minute15.py'
+        output = subprocess.check_output([sys.executable, str(script), '--broadcast', '-1500'], text=True)
+        self.assertIn('33.8% (1,411/4,177)', output)
+        self.assertIn('32.4%–35.2%', output)
+
+    def test_interval_populations_and_keys(self):
+        from decimal import Decimal
+
+        for path in sorted(DATA.glob('intervalos_*.csv')):
+            with path.open(newline='', encoding='utf-8') as file:
+                rows = list(csv.DictReader(file))
+            keys = {(r['poblacion'], r['estadistico'], r.get('tramo'), r.get('esquema')) for r in rows}
+            self.assertEqual(len(keys), len(rows), path)
+            for r in rows:
+                expected = 'diferencia' if r['poblacion'].endswith('_menos_original') else 'nivel'
+                self.assertEqual(r['tipo_estimacion'], expected)
+            components = {(r['poblacion'], r['estadistico']): r for r in rows
+                          if r.get('esquema', 'iid') == 'iid' and r['estadistico'].startswith('auc_oro_min')}
+            if path.stem.endswith('winrate_tramos'):
+                self.assertFalse(components)
+                continue
+            for minute, original_n, random_n in ((10, 2799, 9012), (15, 2777, 8944)):
+                stat = f'auc_oro_min{minute}'
+                original, random, diff = [components[f'timelines_{suffix}', stat] for suffix in
+                                           ('original', 'aleatoria', 'aleatoria_menos_original')]
+                self.assertEqual(tuple(int(r['n']) for r in (original, random, diff)),
+                                 (original_n, random_n, original_n + random_n))
+                point = Decimal(random['estimador']) - Decimal(original['estimador'])
+                self.assertLessEqual(abs(point - Decimal(diff['estimador'])), Decimal('.0001'))
+
+    def test_documented_auc_gain_and_historical_calibration(self):
+        from decimal import Decimal
+
+        with (DATA / 'modelo_logit.csv').open(newline='', encoding='utf-8') as file:
+            aucs = {(r['minuto'], r['modelo']): Decimal(r['auc_cv']) for r in csv.DictReader(file)}
+        gain = max(v - aucs[m, 'solo_oro'] for (m, model), v in aucs.items() if model != 'solo_oro')
+        self.assertEqual(gain, Decimal('.0047'))
+        root = DATA.parent.parent
+        for name in ('reports/memo.md', 'docs/analysis.md', 'notebooks/analisis.ipynb'):
+            document = (root / name).read_text(encoding='utf-8')
+            self.assertIn(str(gain), document)
+            self.assertIn('0.0696', document)
+            self.assertNotIn('roughly calibrated', document)
+
     def test_public_workbook_and_sample(self):
         root = DATA.parent.parent
         workbook = root / 'tableau/lol_early_game.xlsx'

@@ -3,7 +3,7 @@
 -- Denominador: filas de estado_minuto con dif_oro <> 0 (los empates se excluyen y se cuentan en el control).
 -- Entrada(s) y grano: estado_minuto (partida x minuto) unida a partidas (1 fila por partida) por id_partida.
 -- Grano de salida: partida x minuto (el join N:1 no multiplica filas: filas de salida = filas de estado_minuto con dif_oro <> 0).
--- Control / conciliación esperada: sin empates, n(minuto 10) = 2.798 y n(minuto 15) = 2.780 en las dos poblaciones (con corte y actual).
+-- Control / conciliación esperada: en el agregado completo, sin empates, n(minuto 10) = 11.808 y n(minuto 15) = 11.720.
 CREATE OR REPLACE TEMP VIEW lider_oro AS
 SELECT e.id_partida, e.minuto, abs(e.dif_oro) AS ventaja, e.dif_oro > 0 AS lider_azul,
        (e.dif_oro > 0) = p.gana_azul AS gana_lider, e.dif_oro AS dif_oro
@@ -16,7 +16,7 @@ WHERE e.dif_oro <> 0;
 -- Denominador: partidas de esa población con ventaja de oro distinta de 0 en el minuto m y en ese tramo.
 -- Entrada(s) y grano: lider_oro (partida x minuto).
 -- Grano de salida: minuto x tramo de ventaja. Las celdas con n < 10 se omiten.
--- Control / conciliación esperada: minuto 10 y 15 reproducen n y victorias de remontadas.csv de las tablas previas (10 celdas).
+-- Control / conciliación esperada: en minutos 10 y 15, cada n coincide con 04_remontadas para el mismo tramo; las victorias son complementarias.
 -- salida: oro_ventaja_victoria.csv
 SELECT minuto,
        CASE WHEN ventaja < 1000 THEN 0 WHEN ventaja < 2000 THEN 1000 WHEN ventaja < 3000 THEN 2000
@@ -58,7 +58,7 @@ ORDER BY minuto, ventaja_desde;
 -- Denominador: partidas de esa población con dif_oro <> 0 en el minuto m.
 -- Entrada(s) y grano: lider_oro (partida x minuto).
 -- Grano de salida: una fila por minuto. Minutos con n < 10 omitidos.
--- Control / conciliación esperada: n(m=10) = 2.797 con empates excluidos (ver 04_remontadas).
+-- Control / conciliación esperada: en el agregado completo, n(m=10) = 11.808 con empates excluidos (ver 04_remontadas).
 -- salida: oro_lider_por_minuto.csv
 SELECT minuto, COUNT(*) AS n, SUM(gana_lider::INT) AS victorias_lider,
        round(AVG(gana_lider::INT), 4) AS tasa_lider,

@@ -1,6 +1,14 @@
 # How much does a minute-15 gold lead matter?
 
-For a LAN Solo/Duo broadcast, show historical win rates in gold bands with their sample sizes. A lead under 1,000 gold converted 53.5% of the time (1,357 of 2,536). A lead of 3,000 or more converted 86.6% of the time (4,336 of 5,007).
+For a LAN Solo/Duo broadcast, show historical minute-15 win rates with their sample sizes.
+
+| Leader’s gold advantage | Wins / matches | Historical win rate | 95% Wilson interval |
+|---|---:|---:|---:|
+| 1–999 | 1,357 / 2,536 | 53.5% | 51.6–55.4% |
+| 1,000–2,999 | 2,766 / 4,177 | 66.2% | 64.8–67.6% |
+| 3,000+ | 4,336 / 5,007 | 86.6% | 85.6–87.5% |
+
+A 1–499 lead converted 51.1% of the time (Wilson includes 50%); 500–999 converted 55.9% (53.1–58.6%). At 3,000+, 671 of 5,007 trailing teams came back (13.4%). These are pooled historical frequencies. Repeated players can make simple Wilson intervals too narrow.
 
 ![Gold lead and historical win rate by minute, with sample sizes and intervals](img/g1_ventaja_oro_victoria.png)
 
@@ -17,9 +25,10 @@ git clone https://github.com/JulianGomezPalencia/lol-early-game.git
 cd lol-early-game
 bash verify.sh
 python3 src/minute15.py -- -2400
+python3 src/minute15.py --broadcast 1500
 ```
 
-Enter **your team's gold minus the opponent's** at 15:00. The example queries the trailing team. Verification and lookup use Python 3's standard library and the published CSVs. Use [requirements.txt](requirements.txt) for the notebook and full pipeline. The sample CSVs are synthetic. The findings and lookup use published aggregates.
+Enter **your team's gold minus the opponent's** at 15:00. The first example queries the trailing team using five detailed bands. The second uses the three broadcast bands. Verification and lookup use Python 3's standard library and the published CSVs. Use [requirements.txt](requirements.txt) for the notebook and full pipeline. With DuckDB installed, run `python3 src/demo_sql.py` to exercise the SQL on synthetic matches and reproduce the earlier model’s calibration summary from historical bins. The findings and lookup use published aggregates. The linked Tableau view uses detailed bands.
 
 [Full analysis and reproduction](docs/analysis.md) · [Tableau dashboard](https://public.tableau.com/views/LANSolo-DuoEarlyGameHowFartoTrustaGoldLead/LANSoloDuoearlygamehowfartotrustagoldlead) · [Decision memo](reports/memo.md) · [SQL](sql/README.md) · [Notebook](notebooks/analisis.ipynb) · [Data terms](docs/datos-y-terminos.md)
 
